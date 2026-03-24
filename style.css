@@ -1,0 +1,225 @@
+/* IMPORT FONT */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* BACKGROUND GAMBAR */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("bunga.jpg") no-repeat center center/cover;
+  z-index: -2;
+}
+
+/* OVERLAY GELAP */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+
+/* HOME */
+.home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* CONTAINER */
+.container {
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   JUDUL ROMANTIS
+========================= */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+  text-align: center;
+
+  background: rgba(0, 0, 0, 0.5);
+  display: block;
+  width: fit-content;
+  margin: 0 auto 20px;
+
+  padding: 12px 25px;
+  border-radius: 20px;
+
+  text-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* =========================
+   PENUTUP ROMANTIS
+========================= */
+.closing {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  text-align: center;
+
+  background: rgba(0, 0, 0, 0.5);
+  display: block;
+  width: fit-content;
+  margin: 40px auto 20px;
+
+  padding: 12px 25px;
+  border-radius: 20px;
+
+  line-height: 1.5;
+  text-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* TOMBOL */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-top: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* =========================
+   FOTO ATAS (INDEX)
+========================= */
+.top-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.top-gallery img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* =========================
+   LOVE PAGE
+========================= */
+
+.photo-list {
+  margin-top: 30px;
+}
+
+.photo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.photo-item img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* TEKS DENGAN BACKGROUND */
+.photo-item p {
+  max-width: 320px;
+  text-align: justify;
+  line-height: 1.8;
+  font-size: 17px;
+  text-indent: 20px;
+
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+/* =========================
+   RESPONSIVE (HP)
+========================= */
+@media (max-width: 600px) {
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .closing {
+    font-size: 26px;
+  }
+
+  .top-gallery img {
+    width: 95px;
+    height: 95px;
+  }
+
+  .photo-item {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .photo-item img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .photo-item p {
+    max-width: 90%;
+    text-align: justify;
+  }
+}
+
+/* =========================
+   FLOWER EFFECT
+========================= */
+.flower-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.flower {
+  position: absolute;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0.8;
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untuk Kamu ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MUSIK -->
+<audio id="music" autoplay loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <h1>Happy Birthday Giovany Alya Putri❤️</h1>
+
+  <!-- FOTO + TEKS PER ITEM -->
+  <div class="photo-list">
+
+    <div class="photo-item">
+      <img src="photo4.jpg">
+      <p>Happy birthday My love 🎂✨, Genap 22 tahun kamu di dunia ini, dan aku bersyukur banget bisa jadi bagian dari hidup kamu. Kamu itu rumah, tempat aku pulang, dan alasan kenapa aku selalu pengen jadi lebih baik💕. maafin aku ya, karena aku masih jauh dari sempurna</p>
+    </div>
+
+    <div class="photo-item">
+      <img src="photo5.jpg">
+      <p>Masih banyak kurangnya aku, masih sering bikin kamu kecewa. Tapi aku janji, aku terus berusaha jadi versi terbaik buat kamu, karena kamu sepenting itu buat aku🤍. Di umur kamu yang sekarang, aku berharap semoga semua hal baik selalu datang ke kamu</p>
+    </div>
+
+    <div class="photo-item">
+      <img src="photo6.jpg">
+      <p>Dari kesehatan, kebahagiaan, dan semua mimpi kamu semoga bisa tercapai satu per satu yahh sayangg. Semoga kamu selalu dikelilingi hal-hal yang bikin kamu tersenyum, dan langkah kamu selalu dipermudah ke arah yang kamu inginkan.Terima kasih sudah bertahan dan tetap milih aku sampai sekarang ❤️</p>
+    </div>
+
+  </div>
+
+  <!-- PENUTUP -->
+  <h2 class="closing">
+    Once again, happy 22nd birthday, my love.<br>
+    I will always love you, no matter where you are,<br>
+    and no matter when. 💖
+  </h2>
+
+</div>
+
+<!-- Bunga -->
+<div class="flower-container"></div>
+
+<script>
+// ======================
+// MUSIK AUTO PLAY FIX
+// ======================
+const music = document.getElementById("music");
+
+window.addEventListener("load", () => {
+  const playPromise = music.play();
+
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      document.addEventListener("click", () => {
+        music.play();
+      }, { once: true });
+    });
+  }
+});
+
+// ======================
+// ANIMASI BUNGA
+// ======================
+const container = document.querySelector('.flower-container');
+const flowers = ["🌸","🌺","🌷","💮"];
+
+function createFlower() {
+  const flower = document.createElement('div');
+  flower.classList.add('flower');
+
+  flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+  flower.style.fontSize = (18 + Math.random() * 30) + "px";
+
+  container.appendChild(flower);
+
+  setTimeout(() => flower.remove(), 10000);
+}
+
+setInterval(createFlower, 300);
+</script>
+
+</body>
+</html>
